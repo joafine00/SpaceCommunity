@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="hg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Space Community</title>
+<style>
+/* Reset básico */
+* {margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', sans-serif;}
+body {background: linear-gradient(135deg, #0a0a1a, #1a1a3d); color:#EEE; overflow-x:hidden;}
+
+/* Navbar */
+.navbar {display:flex; justify-content:space-between; align-items:center; background:#1f1f3d; padding:15px 30px;}
+.navbar h1 {color:#00FFFF;}
+.navbar select {padding:5px 10px; border-radius:5px; border:none; background:#2c2c4d; color:#EEE;}
+
+/* Sections */
+.section {padding:80px 20px; min-height:100vh; opacity:0; transform: translateY(50px); transition:0.8s;}
+.section.active {opacity:1; transform: translateY(0);}
+h2 {margin-bottom:20px; color:#00FFFF;}
+p {margin-bottom:15px; line-height:1.6;}
+
+/* Buttons */
+.button {background:#00FFFF; color:#121212; padding:15px 30px; font-size:18px; border:none; border-radius:10px; cursor:pointer; transition:0.3s; text-decoration:none;}
+.button:hover {background:#00cccc;}
+
+/* Animations */
+@keyframes fadeInUp {0%{opacity:0; transform:translateY(50px);}100%{opacity:1; transform:translateY(0);}}
+.section {animation: fadeInUp 1s ease forwards;}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <h1 data-pt="Comunidade Espacial" data-en="Space Community" data-hg="Eqorfg Eqwocevk">Space Community</h1>
+    <select id="language-select" onchange="changeLanguage()">
+        <option value="hg">Hogler</option>
+        <option value="en">English</option>
+        <option value="pt">Português</option>
+    </select>
+</div>
+
+<!-- Home Section -->
+<div id="home" class="section active">
+    <h2 data-pt="Bem-vindo à Comunidade Espacial" data-en="Welcome to Space Community" data-hg="Dgo-ykpeq à Eqorfg Eqwocevk">Bem-vindo à Comunidade Espacial</h2>
+    <p data-pt="Junte-se à nossa comunidade e explore o universo conosco!" data-en="Join our community and explore the universe with us!" data-hg="Lwpvg-ug à pqcuq eqwocevk cpf gtrqnrg qx wtkpvgct yk eqpweu">Junte-se à nossa comunidade e explore o universo conosco!</p>
+    <a href="https://dsc.gg/ispasyu" target="_blank" class="button" data-pt="Entrar no Discord" data-en="Join Discord" data-hg="Gpvtcp pq Fkeuqpf">Entrar no Discord</a>
+</div>
+
+<!-- Sobre Section -->
+<div id="about" class="section">
+    <h2 data-pt="Sobre Nós" data-en="About Us" data-hg="Uqtg Tqw">Sobre Nós</h2>
+    <p data-pt="A Space Community é dedicada a jogadores que amam explorar o espaço e trocar experiências." data-en="Space Community is dedicated to players who love exploring space and sharing experiences." data-hg="Uqceg Eqwocevk ku fgpegcvfvg eq rncxgtu yjq ogxqtg ujsnq nqp qrorgt cp rqucrt eq rceqgqtv cpf vtecktkpi gzrgtqpkeg">A Space Community é dedicada a jogadores que amam explorar o espaço e trocar experiências.</p>
+</div>
+
+<!-- Comunidade Section -->
+<div id="community" class="section">
+    <h2 data-pt="Nossa Comunidade" data-en="Our Community" data-hg="Pqquc Eqwocevk">Nossa Comunidade</h2>
+    <p data-pt="Participe de fóruns, eventos e bate-papos com outros membros da comunidade." data-en="Participate in forums, events, and chats with other community members." data-hg="Rctvekgrcvk kp hqtwqu, gxgxpvug cpf dcvvg-rcrqu vqv cvvqt ogtcpu eq eqwocevk">Participe de fóruns, eventos e bate-papos com outros membros da comunidade.</p>
+</div>
+
+<!-- Discord Section -->
+<div id="discord" class="section">
+    <h2 data-pt="Entre no nosso Discord" data-en="Join our Discord" data-hg="Gpvtq pq pqpu Eqkeuqpf">Entre no nosso Discord</h2>
+    <p data-pt="Clique no botão abaixo para entrar em nosso servidor do Discord." data-en="Click the button below to join our Discord server." data-hg="Enkem pq dwwvqp cdnqyq rctv gpvtq gp pqpu uqtevgqf fq Eqkeuqpf ugtxgt">Clique no botão abaixo para entrar em nosso servidor do Discord.</p>
+    <a href="https://dsc.gg/ispasyu" target="_blank" class="button" data-pt="Acessar Discord" data-en="Access Discord" data-hg="Ceqeuct Eqkeuqpf">Acessar Discord</a>
+</div>
+
+<script>
+// Função Hogler (+2)
+function toHogler(text){
+    return text.split('').map(c=>{
+        let code = c.charCodeAt(0);
+        if(c >= 'a' && c <= 'z') return String.fromCharCode(((code - 97 + 2) % 26) + 97);
+        if(c >= 'A' && c <= 'Z') return String.fromCharCode(((code - 65 + 2) % 26) + 65);
+        return c;
+    }).join('');
+}
+
+// Troca de idioma
+function changeLanguage(){
+    let lang = document.getElementById('language-select').value;
+    document.querySelectorAll('[data-pt]').forEach(el=>{
+        if(lang==='pt') el.textContent = el.dataset.pt;
+        if(lang==='en') el.textContent = el.dataset.en;
+        if(lang==='hg') el.textContent = toHogler(el.dataset.en);
+    });
+}
+changeLanguage();
+</script>
+
+</body>
+</html>
